@@ -1,0 +1,68 @@
+﻿/* HỆ THỐNG MÀU OCEAN LUXURY VÀ FONT CHỮ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;600&display=swap');
+
+:root {
+    --color-deep: #0A2540;
+    --color-ocean: #1B6CA8;
+    --color-foam: #E8F4FD;
+    --color-coral: #E85D26;
+    --color-gold: #C9A84C;
+    --color-white: #FAFAFA;
+    --color-text: #1A1A2E;
+    --color-muted: #6B7280;
+}
+
+body {
+    font-family: 'Jost', sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-white);
+}
+
+h1, h2, h3, h4, h5, .display-font {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--color-deep);
+}
+
+/* MICRO-INTERACTIONS */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+    overflow: hidden;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+
+    .product-card img {
+        transition: transform 0.5s ease;
+    }
+
+    .product-card:hover img {
+        transform: scale(1.05);
+    }
+
+.btn-ocean {
+    background-color: var(--color-ocean);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+    .btn-ocean:hover {
+        background-color: var(--color-deep);
+        color: white;
+    }
+
+.btn-coral {
+    background-color: var(--color-coral);
+    color: white;
+    font-weight: 600;
+}
+
+    .btn-coral:hover {
+        background-color: #d14d1c;
+        color: white;
+    }
+
+

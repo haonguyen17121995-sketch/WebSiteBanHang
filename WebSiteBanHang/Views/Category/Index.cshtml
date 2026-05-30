@@ -1,0 +1,47 @@
+﻿@model IEnumerable<WebSiteBanHang.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản Lý Danh Mục";
+}
+
+<div class="container py-5 my-4" style="min-height: 60vh;">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+        <h2 class="display-font fw-bold mb-0" style="color: #0A2540;">Quản Lý Danh Mục</h2>
+        <a asp-action="Add" class="btn fw-bold px-4 py-2 shadow-sm" style="background-color: #C9A84C; color: #0A2540; letter-spacing: 1px; border-radius: 2px;">
+            <i class="bi bi-plus-lg"></i> THÊM DANH MỤC
+        </a>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded-2 border" style="background-color: #FAFAFA;">
+        <table class="table table-hover align-middle mb-0">
+            <thead style="background-color: #0A2540; color: #C9A84C;">
+                <tr>
+                    <th class="py-3 ps-4" style="width: 15%; letter-spacing: 1px;">MÃ (ID)</th>
+                    <th class="py-3" style="letter-spacing: 1px;">TÊN DANH MỤC</th>
+                    <th class="py-3 text-center" style="width: 20%; letter-spacing: 1px;">HÀNH ĐỘNG</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="ps-4 fw-bold text-muted">#@item.Id</td>
+                        <td class="fw-bold" style="font-size: 1.1rem; color: #0A2540; font-family: 'Jost', sans-serif;">
+                            @item.Name
+                        </td>
+                        <td class="text-center py-3">
+                            <div class="btn-group shadow-sm" role="group">
+                                <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary px-3" title="Sửa">
+                                    <i class="bi bi-pencil-square"></i> Sửa
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger px-3" title="Xóa">
+                                    <i class="bi bi-trash3"></i> Xóa
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

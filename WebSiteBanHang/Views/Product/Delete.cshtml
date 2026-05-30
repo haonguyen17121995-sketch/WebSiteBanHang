@@ -1,0 +1,50 @@
+﻿@model WebSiteBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa Sản Phẩm";
+}
+
+<div class="container py-4">
+    <h2 class="display-font fw-bold mb-4 text-uppercase border-bottom pb-2 text-danger">Xóa Sản Phẩm</h2>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+
+            <div class="alert alert-warning border-start border-4 border-danger shadow-sm mb-4">
+                <h5 class="alert-heading fw-bold mb-1">Cảnh báo!</h5>
+                <p class="mb-0">Bạn có chắc chắn muốn xóa hải sản <strong>@Model.Name</strong> khỏi hệ thống không? Hành động này không thể hoàn tác.</p>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-light d-flex align-items-center justify-content-center p-3">
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm" alt="@Model.Name" style="max-height: 150px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="text-muted text-center py-5">Không có ảnh</div>
+                        }
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body p-4 d-flex flex-column h-100">
+                            <h5 class="card-title fw-bold fs-4 mb-2" style="color: var(--color-deep);">@Model.Name</h5>
+                            <p class="card-text mb-2"><strong class="text-muted">Giá bán:</strong> <span class="text-danger fw-bold">@Model.Price.ToString("#,##0")đ/kg</span></p>
+                            <p class="card-text mb-4 text-muted"><strong class="text-dark">Mô tả:</strong> @Model.Description</p>
+
+                            <form asp-action="Delete" class="mt-auto">
+                                <input type="hidden" asp-for="Id" />
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-danger px-4 fw-bold">Xác nhận xóa</button>
+                                    <a asp-action="Index" class="btn btn-outline-secondary px-4">Hủy, quay lại</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

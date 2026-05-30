@@ -1,0 +1,170 @@
+﻿@{
+    ViewData["Title"] = "Hải Sản Cao Cấp";
+}
+
+<!-- Nhúng Font chữ sang trọng -->
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap');
+
+    :root {
+        --color-navy: #0A2540;   /* Xanh biển sâu */
+        --color-gold: #C9A84C;   /* Vàng đồng cao cấp */
+        --color-white: #FAFAFA;
+        --color-text: #1A1A2E;
+    }
+
+    body {
+        background-color: var(--color-white);
+        font-family: 'Jost', sans-serif;
+        color: var(--color-text);
+        margin: 0;
+        padding: 0;
+    }
+
+    .display-font {
+        font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* 1. HERO SECTION */
+    .hero-luxury {
+        height: 90vh;
+        /* Dùng ảnh chất lượng cao làm nền, phủ lớp gradient đen để chữ nổi bật */
+        background: linear-gradient(to top, rgba(10, 37, 64, 0.9), rgba(10, 37, 64, 0.3)), 
+                    url('https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        margin-top: -16px; /* Bỏ khoảng trắng mặc định của header */
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        font-weight: 300;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--color-gold);
+        margin-bottom: 40px;
+    }
+
+    .btn-gold {
+        background-color: var(--color-gold);
+        color: var(--color-navy);
+        padding: 16px 48px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-decoration: none;
+        border-radius: 2px;
+        transition: all 0.4s ease;
+        border: 1px solid var(--color-gold);
+    }
+
+    .btn-gold:hover {
+        background-color: transparent;
+        color: var(--color-gold);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(201, 168, 76, 0.2);
+    }
+
+    /* 2. TRUST BAR */
+    .trust-bar {
+        background-color: var(--color-navy);
+        color: var(--color-gold);
+        padding: 30px 0;
+    }
+
+    .trust-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+
+    .trust-icon {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    /* 3. SIGNATURE PRODUCT */
+    .signature-section {
+        padding: 100px 0;
+    }
+
+    .signature-image {
+        width: 100%;
+        height: 600px;
+        object-fit: cover;
+        box-shadow: -20px 20px 0px rgba(10, 37, 64, 0.05);
+    }
+</style>
+
+<!-- SECTION 1: HERO KHơi Gợi Cảm Xúc -->
+<section class="hero-luxury">
+    <div class="container">
+        <h2 class="hero-subtitle">Tuyệt Tác Từ Đại Dương</h2>
+        <h1 class="display-font hero-title">Tinh Hoa Hải Sản<br />Dành Cho Giới Sành Ăn</h1>
+        <p class="mb-5 fs-5 fw-light" style="max-width: 600px; margin: 0 auto; line-height: 1.8;">Sáng đánh bắt tại vùng biển sâu, chiều phục vụ trên bàn tiệc thượng hạng của bạn.</p>
+        <a href="#menu" class="btn-gold">Khám Phá Thực Đơn</a>
+    </div>
+</section>
+
+<!-- SECTION 2: TRUST BAR (Thanh Cam Kết Cao Cấp) -->
+<section class="trust-bar">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3 trust-item">
+                <i class="bi bi-droplet-half trust-icon"></i>
+                <span>Đánh Bắt Trong Ngày</span>
+            </div>
+            <div class="col-6 col-md-3 trust-item">
+                <i class="bi bi-snow trust-icon"></i>
+                <span>Giao Lạnh Chuyên Dụng</span>
+            </div>
+            <div class="col-6 col-md-3 trust-item">
+                <i class="bi bi-patch-check trust-icon"></i>
+                <span>Kiểm Định Quốc Tế</span>
+            </div>
+            <div class="col-6 col-md-3 trust-item">
+                <i class="bi bi-arrow-repeat trust-icon"></i>
+                <span>Đổi Trả Đặc Quyền</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: SẢN PHẨM NỔI BẬT THEO PHONG CÁCH TẠP CHÍ -->
+<section class="signature-section container" id="menu">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <img src="https://kingfish.vn/wp-content/uploads/2023/02/cua-hoang-de-va-cai-gia-dat-do-nam-tren-nhung-chiec-cang-it-nguoi-biet-1.jpg" alt="Cua Hoàng Đế" class="signature-image" />
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+            <h4 class="hero-subtitle" style="color: var(--color-navy); font-size: 1rem;">Món Quà Giới Hạn</h4>
+            <h2 class="display-font fw-bold mb-4" style="font-size: 3rem; color: var(--color-navy);">King Crab Thuần Chủng</h2>
+            <p class="text-muted mb-4 lh-lg" style="font-size: 1.1rem;">
+                Từng thớ thịt săn chắc, ngọt lịm được bảo toàn nguyên vẹn nhờ kỹ thuật đông lạnh sâu ngay trên tàu viễn dương. Một trải nghiệm ẩm thực hoàng gia chỉ dành cho những người am hiểu.
+            </p>
+            <div class="d-flex align-items-center gap-4 mb-5">
+                <span class="display-font fw-bold" style="font-size: 2.5rem; color: var(--color-gold);">3,450,000đ</span>
+                <span class="text-muted">/ kg</span>
+            </div>
+            <a asp-controller="Product" asp-action="Index" class="btn-gold" style="background-color: var(--color-navy); color: var(--color-white); border-color: var(--color-navy);">
+                Thêm Vào Bàn Tiệc
+            </a>
+        </div>
+    </div>
+</section>

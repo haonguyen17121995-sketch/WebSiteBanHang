@@ -1,0 +1,65 @@
+﻿@model List<WebSiteBanHang.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Thanh Toán";
+}
+
+<div class="container py-5 my-4">
+    <h2 class="display-font fw-bold mb-4 text-uppercase border-bottom pb-3" style="color: #0A2540;">Thông Tin Giao Hàng</h2>
+
+    <div class="row">
+        <div class="col-lg-7 mb-4">
+            <div class="p-4 rounded-1 shadow-sm bg-white" style="border: 1px solid #e2e8f0;">
+                <form asp-action="Checkout" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Họ và Tên</label>
+                        <input type="text" name="customerName" class="form-control py-2" required placeholder="Nhập tên người nhận" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Số Điện Thoại</label>
+                        <input type="tel" name="phoneNumber" class="form-control py-2" required placeholder="Nhập số điện thoại" />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Địa Chỉ Giao Hàng</label>
+                        <textarea name="address" class="form-control" rows="3" required placeholder="Nhập chi tiết số nhà, tên đường, quận/huyện..."></textarea>
+                    </div>
+
+                    <h5 class="fw-bold mb-3" style="color: #0A2540;">Phương thức thanh toán</h5>
+                    <div class="form-check mb-4 p-3 bg-light rounded border">
+                        <input class="form-check-input ms-1" type="radio" checked>
+                        <label class="form-check-label ms-2 fw-bold">Thanh toán tiền mặt khi nhận hàng (COD)</label>
+                    </div>
+
+                    <button type="submit" class="btn w-100 fw-bold py-3 text-uppercase shadow-sm" style="background-color: #0A2540; color: #C9A84C; letter-spacing: 2px;">
+                        Xác Nhận Đặt Hàng
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="p-4 rounded-1 shadow-sm" style="background-color: #FAFAFA; border: 1px solid #e2e8f0;">
+                <h5 class="display-font fw-bold border-bottom pb-3 mb-3" style="color: #0A2540;">Tóm Tắt Đơn Hàng</h5>
+
+                @foreach (var item in Model)
+                {
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="@item.ImageUrl" style="width: 50px; height: 50px; object-fit: cover;" class="rounded me-3" />
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0 fw-bold" style="color: #0A2540;">@item.Name</h6>
+                            <small class="text-muted">SL: @item.Quantity</small>
+                        </div>
+                        <span class="fw-bold">@((item.Price * item.Quantity).ToString("#,##0"))đ</span>
+                    </div>
+                }
+
+                <div class="border-top pt-3 mt-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fs-5 fw-bold" style="color: #0A2540;">Tổng cộng:</span>
+                        <span class="fs-3 fw-bold" style="color: #C9A84C;">@Model.Sum(x => x.Price * x.Quantity).ToString("#,##0")đ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

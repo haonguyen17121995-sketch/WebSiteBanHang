@@ -1,0 +1,77 @@
+﻿@model WebSiteBanHang.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb" style="font-size: 0.9rem;">
+            <li class="breadcrumb-item"><a href="/" class="text-decoration-none" style="color: var(--color-ocean);">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none" style="color: var(--color-ocean);">Hải Sản</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row gx-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="position-relative overflow-hidden rounded-3 shadow-sm bg-light" style="aspect-ratio: 1/1;">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" class="w-100 h-100 object-fit-cover" alt="@Model.Name" />
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="d-flex flex-column h-100">
+                <h1 class="display-font fw-bold mb-2">@Model.Name</h1>
+
+                <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                    <div style="color: var(--color-gold);" class="me-3">
+                        ★★★★★ <span class="text-muted fw-normal" style="font-size: 0.9rem;">(4.8 - 128 đánh giá)</span>
+                    </div>
+                    <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">Sẵn sàng giao</span>
+                </div>
+
+                <div class="mb-4">
+                    <h2 class="display-5 fw-bold" style="color: var(--color-coral);">@Model.Price.ToString("#,##0")đ<span class="fs-5 text-muted fw-normal">/kg</span></h2>
+                </div>
+
+                <div class="mb-4 text-muted lh-lg" style="font-size: 0.95rem;">
+                    <p class="mb-1"><strong class="text-dark">Nguồn gốc:</strong> Đánh bắt thủ công tại vùng biển sâu Nam Trung Bộ.</p>
+                    <p class="mb-0">@Model.Description</p>
+                </div>
+
+                <div class="bg-light p-3 rounded-2 mb-4 border-start border-4 border-warning">
+                    <span class="fw-bold" style="color: var(--color-deep);">Sáng đánh bắt, chiều có mặt tại bếp nhà bạn.</span><br />
+                    <small class="text-danger">🔥 Chỉ còn 12 kg - Cập nhật lúc 8:30 sáng nay.</small>
+                </div>
+
+                <div class="d-flex gap-3 mb-4 mt-auto">
+                    <input type="number" class="form-control text-center" value="1" min="1" max="10" style="width: 80px;" />
+                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@Model.Id" class="btn btn-ocean flex-grow-1 text-uppercase fw-bold py-3 rounded-1">Thêm vào giỏ</a>
+                    <button class="btn btn-coral text-uppercase fw-bold px-4 py-3 rounded-1">Mua Ngay</button>
+                </div>
+
+                <div class="row text-center mt-3 pt-3 border-top" style="font-size: 0.85rem;">
+                    <div class="col-4">
+                        <div class="fs-4 mb-1">✅</div>
+                        <span class="fw-bold d-block text-dark">Tươi 100%</span>
+                        <span class="text-muted">Kiểm định VSATTP</span>
+                    </div>
+                    <div class="col-4">
+                        <div class="fs-4 mb-1">🚚</div>
+                        <span class="fw-bold d-block text-dark">Giao Hỏa Tốc</span>
+                        <span class="text-muted">Trong vòng 2h</span>
+                    </div>
+                    <div class="col-4">
+                        <div class="fs-4 mb-1">🔄</div>
+                        <span class="fw-bold d-block text-dark">Đổi Trả 24h</span>
+                        <span class="text-muted">Nếu không tươi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
