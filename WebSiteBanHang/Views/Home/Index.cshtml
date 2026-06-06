@@ -1,170 +1,84 @@
-﻿@{
-    ViewData["Title"] = "Hải Sản Cao Cấp";
+﻿@model IEnumerable<WebSiteBanHang.Models.Product>
+@{
+    ViewData["Title"] = "Trang chủ - Tinh Hoa Hải Sản Cao Cấp";
 }
 
-<!-- Nhúng Font chữ sang trọng -->
+<div class="position-relative overflow-hidden text-center bg-dark text-white d-flex align-items-center" style="background: url('/images/banner-haisan.jpg') no-repeat center center; background-size: cover; min-height: 500px;">
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(26, 37, 47, 0.75);"></div>
+    <div class="col-md-8 p-lg-5 mx-auto my-5 position-relative z-1">
+        <p class="text-warning text-uppercase fw-bold tracking-wider mb-2" style="letter-spacing: 2px;">Tuyệt tác từ đại dương</p>
+        <h1 class="display-4 fw-normal text-white mb-3" style="font-family: 'Playfair Display', serif;">Tinh Hoa Hải Sản<br>Dành Cho Giới Sành Ăn</h1>
+        <p class="lead fw-normal text-light mb-4 fs-6">Sáng đánh bắt tại vùng biển sâu, chiều phục vụ trên bàn tiệc thượng hạng của bạn.</p>
+        <a class="btn btn-warning fw-bold px-4 py-2 text-uppercase rounded-0 shadow-sm" href="#danh-sach-san-pham">Khám phá thực đơn</a>
+    </div>
+</div>
+
+<div class="container my-5" id="danh-sach-san-pham">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark position-relative d-inline-block pb-2">
+            THỰC ĐƠN ĐẠI DƯƠNG
+            <span class="position-absolute bottom-0 start-50 translate-middle-x bg-primary" style="width: 60px; hieght: 3px; height: 3px;"></span>
+        </h2>
+        <p class="text-muted mt-2">Hải sản tươi sống nội địa và nhập khẩu cao cấp được tuyển chọn nghiêm ngặt</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden position-relative product-card">
+                        <div class="position-relative overflow-hidden bg-light" style="height: 200px;">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" class="card-img-top w-100 h-100 object-fit-cover transition" alt="@item.Name">
+                            }
+                            else
+                            {
+                                <img src="/images/no-image.jpg" class="card-img-top w-100 h-100 object-fit-cover" alt="No image">
+                            }
+                            <span class="position-absolute top-3 start-3 bg-danger text-white text-xs px-2 py-1 rounded fw-bold" style="font-size: 11px; top: 10px; left: 10px;">TƯƠI SỐNG</span>
+                        </div>
+
+                        <div class="card-body p-3 d-flex flex-column">
+                            <h5 class="card-title text-dark fw-bold fs-6 mb-1 text-truncate">@item.Name</h5>
+                            <p class="card-text text-muted small text-truncate-2 mb-3 flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px;">
+                                @item.Description
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="text-danger fw-bold fs-5">@item.Price.ToString("#,##0") <small>đ</small></span>
+                                <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm rounded-circle p-2 px-3" title="Thêm vào giỏ hàng">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <i class="fa-solid fa-fish text-muted fa-3x mb-3"></i>
+                <p class="text-muted fs-5">Hiện chưa có mặt hàng hải sản nào được bày bán.</p>
+                <a asp-area="Admin" asp-controller="Product" asp-action="Add" class="btn btn-primary btn-sm rounded-pill px-3">Vào trang Quản trị thêm ngay ní ơi</a>
+            </div>
+        }
+    </div>
+</div>
+
 <style>
-    @@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap');
-
-    :root {
-        --color-navy: #0A2540;   /* Xanh biển sâu */
-        --color-gold: #C9A84C;   /* Vàng đồng cao cấp */
-        --color-white: #FAFAFA;
-        --color-text: #1A1A2E;
+    .product-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    body {
-        background-color: var(--color-white);
-        font-family: 'Jost', sans-serif;
-        color: var(--color-text);
-        margin: 0;
-        padding: 0;
-    }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
 
-    .display-font {
-        font-family: 'Cormorant Garamond', serif;
-    }
-
-    /* 1. HERO SECTION */
-    .hero-luxury {
-        height: 90vh;
-        /* Dùng ảnh chất lượng cao làm nền, phủ lớp gradient đen để chữ nổi bật */
-        background: linear-gradient(to top, rgba(10, 37, 64, 0.9), rgba(10, 37, 64, 0.3)), 
-                    url('https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        color: white;
-        margin-top: -16px; /* Bỏ khoảng trắng mặc định của header */
-    }
-
-    .hero-title {
-        font-size: clamp(3rem, 6vw, 5.5rem);
-        font-weight: 700;
-        letter-spacing: 2px;
-        margin-bottom: 20px;
-    }
-
-    .hero-subtitle {
-        font-size: 1.2rem;
-        font-weight: 300;
-        letter-spacing: 4px;
-        text-transform: uppercase;
-        color: var(--color-gold);
-        margin-bottom: 40px;
-    }
-
-    .btn-gold {
-        background-color: var(--color-gold);
-        color: var(--color-navy);
-        padding: 16px 48px;
-        font-size: 1rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        text-decoration: none;
-        border-radius: 2px;
-        transition: all 0.4s ease;
-        border: 1px solid var(--color-gold);
-    }
-
-    .btn-gold:hover {
-        background-color: transparent;
-        color: var(--color-gold);
-        transform: translateY(-3px);
-        box-shadow: 0 10px 20px rgba(201, 168, 76, 0.2);
-    }
-
-    /* 2. TRUST BAR */
-    .trust-bar {
-        background-color: var(--color-navy);
-        color: var(--color-gold);
-        padding: 30px 0;
-    }
-
-    .trust-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-    }
-
-    .trust-icon {
-        font-size: 1.8rem;
-        margin-bottom: 10px;
-    }
-
-    /* 3. SIGNATURE PRODUCT */
-    .signature-section {
-        padding: 100px 0;
-    }
-
-    .signature-image {
-        width: 100%;
-        height: 600px;
+    .object-fit-cover {
         object-fit: cover;
-        box-shadow: -20px 20px 0px rgba(10, 37, 64, 0.05);
     }
 </style>
-
-<!-- SECTION 1: HERO KHơi Gợi Cảm Xúc -->
-<section class="hero-luxury">
-    <div class="container">
-        <h2 class="hero-subtitle">Tuyệt Tác Từ Đại Dương</h2>
-        <h1 class="display-font hero-title">Tinh Hoa Hải Sản<br />Dành Cho Giới Sành Ăn</h1>
-        <p class="mb-5 fs-5 fw-light" style="max-width: 600px; margin: 0 auto; line-height: 1.8;">Sáng đánh bắt tại vùng biển sâu, chiều phục vụ trên bàn tiệc thượng hạng của bạn.</p>
-        <a href="#menu" class="btn-gold">Khám Phá Thực Đơn</a>
-    </div>
-</section>
-
-<!-- SECTION 2: TRUST BAR (Thanh Cam Kết Cao Cấp) -->
-<section class="trust-bar">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-6 col-md-3 trust-item">
-                <i class="bi bi-droplet-half trust-icon"></i>
-                <span>Đánh Bắt Trong Ngày</span>
-            </div>
-            <div class="col-6 col-md-3 trust-item">
-                <i class="bi bi-snow trust-icon"></i>
-                <span>Giao Lạnh Chuyên Dụng</span>
-            </div>
-            <div class="col-6 col-md-3 trust-item">
-                <i class="bi bi-patch-check trust-icon"></i>
-                <span>Kiểm Định Quốc Tế</span>
-            </div>
-            <div class="col-6 col-md-3 trust-item">
-                <i class="bi bi-arrow-repeat trust-icon"></i>
-                <span>Đổi Trả Đặc Quyền</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SECTION 3: SẢN PHẨM NỔI BẬT THEO PHONG CÁCH TẠP CHÍ -->
-<section class="signature-section container" id="menu">
-    <div class="row align-items-center">
-        <div class="col-lg-6 mb-5 mb-lg-0">
-            <img src="https://kingfish.vn/wp-content/uploads/2023/02/cua-hoang-de-va-cai-gia-dat-do-nam-tren-nhung-chiec-cang-it-nguoi-biet-1.jpg" alt="Cua Hoàng Đế" class="signature-image" />
-        </div>
-        <div class="col-lg-5 offset-lg-1">
-            <h4 class="hero-subtitle" style="color: var(--color-navy); font-size: 1rem;">Món Quà Giới Hạn</h4>
-            <h2 class="display-font fw-bold mb-4" style="font-size: 3rem; color: var(--color-navy);">King Crab Thuần Chủng</h2>
-            <p class="text-muted mb-4 lh-lg" style="font-size: 1.1rem;">
-                Từng thớ thịt săn chắc, ngọt lịm được bảo toàn nguyên vẹn nhờ kỹ thuật đông lạnh sâu ngay trên tàu viễn dương. Một trải nghiệm ẩm thực hoàng gia chỉ dành cho những người am hiểu.
-            </p>
-            <div class="d-flex align-items-center gap-4 mb-5">
-                <span class="display-font fw-bold" style="font-size: 2.5rem; color: var(--color-gold);">3,450,000đ</span>
-                <span class="text-muted">/ kg</span>
-            </div>
-            <a asp-controller="Product" asp-action="Index" class="btn-gold" style="background-color: var(--color-navy); color: var(--color-white); border-color: var(--color-navy);">
-                Thêm Vào Bàn Tiệc
-            </a>
-        </div>
-    </div>
-</section>

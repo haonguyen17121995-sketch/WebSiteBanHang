@@ -1,350 +1,70 @@
-﻿```cshtml
-<!DOCTYPE html>
-@using Microsoft.AspNetCore.Http
-@using System.Text.Json
-@using WebSiteBanHang.Models
-@inject IHttpContextAccessor HttpContextAccessor
-
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Tinh Hoa Hải Sản</title>
-
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/WebSiteBanHang.styles.css" asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap"
-          rel="stylesheet">
-
+    <title>@ViewData["Title"] - Ocean Luxury</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
-        :root {
-            --color-navy: #0A2540;
-            --color-gold: #C9A84C;
-            --color-white: #FAFAFA;
-            --color-gray: #A0AEC0;
-        }
-
         body {
-            font-family: 'Jost', sans-serif;
             background-color: #f8f9fa;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* ================= NAVBAR ================= */
-
-        .luxury-navbar {
-            background: linear-gradient(90deg,#071a2e,#0A2540);
-            border-bottom: 2px solid var(--color-gold);
-            position: sticky;
-            top: 0;
-            z-index: 9999;
-            padding: 14px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .navbar-brand {
-            font-family: 'Cormorant Garamond', serif;
-            color: var(--color-gold) !important;
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            transition: .3s;
-        }
-
-            .navbar-brand:hover {
-                transform: scale(1.05);
-            }
-
-        .luxury-navbar .nav-link {
-            color: white !important;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-left: 15px;
-            position: relative;
-            transition: .3s;
-        }
-
-            .luxury-navbar .nav-link::after {
-                content: "";
-                position: absolute;
-                width: 0;
-                height: 2px;
-                background: var(--color-gold);
-                left: 0;
-                bottom: -3px;
-                transition: .3s;
-            }
-
-            .luxury-navbar .nav-link:hover::after {
-                width: 100%;
-            }
-
-            .luxury-navbar .nav-link:hover {
-                color: var(--color-gold) !important;
-            }
-
-        .cart-icon {
-            color: var(--color-gold);
+            font-weight: bold;
             font-size: 1.5rem;
+            color: #0056b3 !important;
+            letter-spacing: 1px;
         }
 
-        /* ================= CONTENT ================= */
-
-        .main-content {
-            min-height: 80vh;
-            padding: 40px 0;
+        .footer {
+            background-color: #1a252f;
+            color: #ced4da;
         }
-
-        /* ================= CARD ================= */
-
-        .card {
-            border: none;
-            border-radius: 15px;
-            overflow: hidden;
-            transition: .3s;
-            box-shadow: 0 5px 20px rgba(0,0,0,.08);
-        }
-
-            .card:hover {
-                transform: translateY(-8px);
-                box-shadow: 0 10px 25px rgba(0,0,0,.15);
-            }
-
-        /* ================= BUTTON ================= */
-
-        .btn-gold {
-            background: var(--color-gold);
-            color: white;
-            border: none;
-            border-radius: 30px;
-            padding: 10px 24px;
-            transition: .3s;
-        }
-
-            .btn-gold:hover {
-                background: #b89433;
-                color: white;
-            }
-
-        /* ================= FOOTER ================= */
-
-        footer {
-            background: linear-gradient(180deg,#0A2540,#071a2e);
-            color: white;
-            padding: 60px 0 25px;
-            border-top: 4px solid var(--color-gold);
-        }
-
-            footer h5,
-            footer h6 {
-                color: var(--color-gold);
-            }
-
-            footer a {
-                color: var(--color-gray);
-                text-decoration: none;
-                transition: .3s;
-            }
-
-                footer a:hover {
-                    color: white;
-                    padding-left: 5px;
-                }
-
-            footer ul {
-                list-style: none;
-                padding: 0;
-            }
-
-            footer li {
-                margin-bottom: 8px;
-            }
     </style>
 </head>
-
 <body>
-
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark luxury-navbar shadow">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3 py-3 shadow-sm">
             <div class="container">
-
-                <a class="navbar-brand"
-                   asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
-                    🦞 TINH HOA HẢI SẢN
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-anchor me-2"></i>OCEAN LUXURY
                 </a>
-
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarContent">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-
-                <div class="collapse navbar-collapse"
-                     id="navbarContent">
-
-                    <ul class="navbar-nav ms-auto align-items-center">
-
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Home"
-                               asp-action="Index">
-                                Trang Chủ
-                            </a>
+                            <a class="nav-link text-dark font-weight-medium" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
                         </li>
-
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Category"
-                               asp-action="Index">
-                                Danh Mục
-                            </a>
+                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Product" asp-action="Index">Quản trị viên</a>
                         </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Product"
-                               asp-action="Index">
-                                Hải Sản
-                            </a>
-                        </li>
-
-                        <li class="nav-item ms-3">
-                            <a class="nav-link position-relative"
-                               asp-controller="Cart"
-                               asp-action="Index">
-
-                                <i class="bi bi-bag-heart-fill cart-icon"></i>
-
-                                @{
-                                    int cartCount = 0;
-                                    var sessionCart = HttpContextAccessor.HttpContext?
-                                    .Session.GetString("Cart");
-
-                                    if (sessionCart != null)
-                                    {
-                                        var cart = JsonSerializer.Deserialize<List<CartItem>>(sessionCart);
-                                        cartCount = cart.Sum(c => c.Quantity);
-                                    }
-                                }
-
-                                @if (cartCount > 0)
-                                {
-                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                        @cartCount
-                                    </span>
-                                }
-                            </a>
-                        </li>
-
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
-                        {
-                            <li class="nav-item ms-3">
-                                <span class="nav-link"
-                                      style="color:#C9A84C !important;">
-                                    <i class="bi bi-person-circle"></i>
-                                    @User.Identity.Name
-                                </span>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link text-danger"
-                                   asp-controller="Account"
-                                   asp-action="Logout">
-                                    <i class="bi bi-box-arrow-right"></i>
-                                    Đăng Xuất
-                                </a>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item ms-3">
-                                <a class="nav-link"
-                                   asp-controller="Account"
-                                   asp-action="Login">
-                                    <i class="bi bi-box-arrow-in-right"></i>
-                                    Đăng Nhập
-                                </a>
-                            </li>
-                        }
-
                     </ul>
+                    <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
     </header>
 
-    <div class="main-content">
-        <main role="main">
+    <div class="container">
+        <main role="main" class="pb-5">
             @RenderBody()
         </main>
     </div>
 
-    <footer>
-        <div class="container">
-
-            <div class="row">
-
-                <div class="col-md-4 mb-4">
-                    <h5>TINH HOA HẢI SẢN</h5>
-
-                    <p style="color:#A0AEC0; line-height:1.8">
-                        Tinh hoa đại dương dành cho giới sành ăn.
-                        Hải sản tươi sống, nhập khẩu cao cấp,
-                        giao tận nơi với chất lượng chuẩn nhà hàng 5 sao.
-                    </p>
-                </div>
-
-                <div class="col-md-4 text-center">
-
-                    <h6>CHÍNH SÁCH</h6>
-
-                    <ul>
-                        <li><a href="#">Chính sách bảo mật</a></li>
-                        <li><a href="#">Điều khoản dịch vụ</a></li>
-                        <li><a href="#">Chính sách đổi trả</a></li>
-                    </ul>
-
-                </div>
-
-                <div class="col-md-4 text-md-end">
-
-                    <h6>LIÊN HỆ</h6>
-
-                    <ul>
-                        <li>📍 TP Hồ Chí Minh</li>
-                        <li>📞 1900 8888</li>
-                        <li>✉ contact@haisancaocap.vn</li>
-                    </ul>
-
-                </div>
-
-            </div>
-
-            <hr style="border-color:rgba(255,255,255,.1);" />
-
-            <div class="text-center text-secondary">
-                © 2026 Tinh Hoa Hải Sản - All Rights Reserved.
-            </div>
-
+    <footer class="footer border-top py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2026 - Ocean Luxury - Tinh Hoa Hải Sản Cao Cấp</p>
+            <small class="text-muted">Phát triển trên nền tảng ASP.NET Core MVC</small>
         </div>
     </footer>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 </html>
-```

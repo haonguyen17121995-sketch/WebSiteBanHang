@@ -1,9 +1,12 @@
-﻿using WebSiteBanHang.Models;
+﻿    using WebSiteBanHang.Models;
 using WebSiteBanHang.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 namespace WebSiteBanHang.Controllers
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class ProductController : Controller
     {
         private readonly IProductRepository _productRepository;
