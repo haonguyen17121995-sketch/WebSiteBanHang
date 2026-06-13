@@ -68,12 +68,13 @@ app.MapRazorPages();
 // 1. Route dành riêng cho vùng Admin (Phải nằm TRÊN)
 app.MapControllerRoute(
     name: "areas",
-    pattern: "{area:exists}/{controller=Product}/{action=Index}/{id?}");
+    pattern: "{area:exists}/{controller=Products}/{action=Index}/{id?}");
 
 // 2. Route mặc định cho người dùng (Nằm DƯỚI)
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
 
 // Lệnh chạy ứng dụng PHẢI LUÔN NẰM CUỐI CÙNG
 app.Run();

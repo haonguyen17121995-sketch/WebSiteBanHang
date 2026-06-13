@@ -1,4 +1,12 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    // 1. Đọc dữ liệu giỏ hàng để tính tổng số lượng
+    var cartJson = HttpContextAccessor.HttpContext.Session.GetString("Cart");
+    var cart = string.IsNullOrEmpty(cartJson) ? new List<WebSiteBanHang.Models.CartItem>() : Newtonsoft.Json.JsonConvert.DeserializeObject<List<WebSiteBanHang.Models.CartItem>>(cartJson);
+    var totalQuantity = cart.Sum(x => x.Quantity);
+}
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
@@ -27,44 +35,42 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3 py-3 shadow-sm">
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom mb-3 py-3 shadow-sm">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <i class="fa-solid fa-anchor me-2"></i>OCEAN LUXURY
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index"><i class="fa-solid fa-anchor me-2"></i>OCEAN LUXURY</a>
+                <div class="navbar-collapse collapse">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark font-weight-medium" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+
+                        <li class="nav-item position-relative">
+                            <a class="nav-link text-dark" asp-controller="Cart" asp-action="Index">
+                                <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+                                @if (totalQuantity > 0)
+                                {
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        @totalQuantity
+                                    </span>
+                                }
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Product" asp-action="Index">Quản trị viên</a>
-                        </li>
+
+                        @if (User.Identity.IsAuthenticated && User.Identity.Name == "admin@gmail.com")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-bold text-primary" asp-area="Admin" asp-controller="Products" asp-action="Index">Quản trị viên</a>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
     </header>
-
     <div class="container">
-        <main role="main" class="pb-5">
-            @RenderBody()
-        </main>
+        <main role="main" class="pb-5">@RenderBody()</main>
     </div>
-
-    <footer class="footer border-top py-4 mt-auto">
-        <div class="container text-center">
-            <p class="mb-1">&copy; 2026 - Ocean Luxury - Tinh Hoa Hải Sản Cao Cấp</p>
-            <small class="text-muted">Phát triển trên nền tảng ASP.NET Core MVC</small>
-        </div>
+    <footer class="footer border-top py-4 mt-auto text-center">
+        <div class="container">&copy; 2026 - Ocean Luxury</div>
     </footer>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
