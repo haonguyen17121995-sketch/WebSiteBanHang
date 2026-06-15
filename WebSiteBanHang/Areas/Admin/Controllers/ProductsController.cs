@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -10,66 +7,76 @@ using WebSiteBanHang.Models;
 namespace WebSiteBanHang.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class ProductsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ProductsController(ApplicationDbContext context)
+        public ProductsController(ApplicationDbContext context, IWebHostEnvironment webHostEnvironment)
         {
             _context = context;
+            _webHostEnvironment = webHostEnvironment;
         }
 
-        // GET: Admin/Products
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Products.Include(p => p.Category);
-            return View(await applicationDbContext.ToListAsync());
+            var products = _context.Products.Include(p => p.Category);
+            return View(await products.ToListAsync());
         }
 
-        // GET: Admin/Products/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var product = await _context.Products
-                .Include(p => p.Category)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (product == null)
-            {
-                return NotFound();
-            }
-
-            return View(product);
-        }
-
-        // GET: Admin/Products/Create
         public IActionResult Create()
         {
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Name");
+            LoadCategories();
             return View();
         }
 
-        // POST: Admin/Products/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Price,Description,ImageUrl,CategoryId")] Product product)
+        public async Task<IActionResult> Create(
+            Product product,
+            IFormFile? mainImage,
+            List<IFormFile>? additionalImages)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(product);
+                if (mainImage != null && mainImage.Length > 0)
+                {
+                    product.ImageUrl = await SaveImageAsync(mainImage);
+                }
+
+                _context.Products.Add(product);
                 await _context.SaveChangesAsync();
+
+                if (additionalImages != null && additionalImages.Any())
+                {
+                    foreach (var image in additionalImages)
+                    {
+                        if (image.Length > 0)
+                        {
+                            var imageUrl = await SaveImageAsync(image);
+
+                            var productImage = new ProductImage
+                            {
+                                ProductId = product.Id,
+                                Url = imageUrl
+                            };
+
+                            _context.ProductImages.Add(productImage);
+                        }
+                    }
+
+                    await _context.SaveChangesAsync();
+                }
+
+                TempData["Success"] = "Thêm sản phẩm thành công!";
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Name", product.CategoryId);
+
+            LoadCategories(product.CategoryId);
             return View(product);
         }
 
-        // GET: Admin/Products/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -77,52 +84,86 @@ namespace WebSiteBanHang.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            var product = await _context.Products.FindAsync(id);
+            var product = await _context.Products
+                .Include(p => p.Images)
+                .FirstOrDefaultAsync(p => p.Id == id);
+
             if (product == null)
             {
                 return NotFound();
             }
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Name", product.CategoryId);
+
+            LoadCategories(product.CategoryId);
             return View(product);
         }
 
-        // POST: Admin/Products/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Price,Description,ImageUrl,CategoryId")] Product product)
+        public async Task<IActionResult> Edit(
+            int id,
+            Product product,
+            IFormFile? mainImage,
+            List<IFormFile>? additionalImages)
         {
             if (id != product.Id)
             {
                 return NotFound();
             }
 
+            var productFromDb = await _context.Products
+                .Include(p => p.Images)
+                .FirstOrDefaultAsync(p => p.Id == id);
+
+            if (productFromDb == null)
+            {
+                return NotFound();
+            }
+
             if (ModelState.IsValid)
             {
-                try
+                productFromDb.Name = product.Name;
+                productFromDb.Price = product.Price;
+                productFromDb.Description = product.Description;
+                productFromDb.CategoryId = product.CategoryId;
+
+                if (mainImage != null && mainImage.Length > 0)
                 {
-                    _context.Update(product);
-                    await _context.SaveChangesAsync();
+                    productFromDb.ImageUrl = await SaveImageAsync(mainImage);
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!ProductExists(product.Id))
+                    productFromDb.ImageUrl = product.ImageUrl;
+                }
+
+                if (additionalImages != null && additionalImages.Any())
+                {
+                    foreach (var image in additionalImages)
                     {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
+                        if (image.Length > 0)
+                        {
+                            var imageUrl = await SaveImageAsync(image);
+
+                            var productImage = new ProductImage
+                            {
+                                ProductId = productFromDb.Id,
+                                Url = imageUrl
+                            };
+
+                            _context.ProductImages.Add(productImage);
+                        }
                     }
                 }
+
+                await _context.SaveChangesAsync();
+
+                TempData["Success"] = "Cập nhật sản phẩm thành công!";
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Name", product.CategoryId);
+
+            LoadCategories(product.CategoryId);
             return View(product);
         }
 
-        // GET: Admin/Products/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -132,7 +173,9 @@ namespace WebSiteBanHang.Areas.Admin.Controllers
 
             var product = await _context.Products
                 .Include(p => p.Category)
+                .Include(p => p.Images)
                 .FirstOrDefaultAsync(m => m.Id == id);
+
             if (product == null)
             {
                 return NotFound();
@@ -141,24 +184,54 @@ namespace WebSiteBanHang.Areas.Admin.Controllers
             return View(product);
         }
 
-        // POST: Admin/Products/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var product = await _context.Products.FindAsync(id);
+            var product = await _context.Products
+                .Include(p => p.Images)
+                .FirstOrDefaultAsync(p => p.Id == id);
+
             if (product != null)
             {
+                if (product.Images != null && product.Images.Any())
+                {
+                    _context.ProductImages.RemoveRange(product.Images);
+                }
+
                 _context.Products.Remove(product);
+                await _context.SaveChangesAsync();
+
+                TempData["Success"] = "Xóa sản phẩm thành công!";
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool ProductExists(int id)
+        private void LoadCategories(int? selectedId = null)
         {
-            return _context.Products.Any(e => e.Id == id);
+            ViewData["CategoryId"] = new SelectList(_context.Categories.ToList(), "Id", "Name", selectedId);
+        }
+
+        private async Task<string> SaveImageAsync(IFormFile image)
+        {
+            var uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "images");
+
+            if (!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+
+            var extension = Path.GetExtension(image.FileName);
+            var fileName = $"{Guid.NewGuid()}{extension}";
+            var filePath = Path.Combine(uploadsFolder, fileName);
+
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            {
+                await image.CopyToAsync(fileStream);
+            }
+
+            return "/images/" + fileName;
         }
     }
 }

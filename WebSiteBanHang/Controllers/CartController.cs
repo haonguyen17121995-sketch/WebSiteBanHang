@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System.Text.Json;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using WebSiteBanHang.Models;
 using WebSiteBanHang.Repositories;
 
@@ -8,97 +9,127 @@ namespace WebSiteBanHang.Controllers
     public class CartController : Controller
     {
         private readonly IProductRepository _productRepository;
+        private readonly ApplicationDbContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public CartController(IProductRepository productRepository)
+        public CartController(
+            IProductRepository productRepository,
+            ApplicationDbContext context,
+            UserManager<ApplicationUser> userManager)
         {
             _productRepository = productRepository;
+            _context = context;
+            _userManager = userManager;
         }
 
-        // Lấy giỏ hàng từ bộ nhớ (Session)
-        private List<CartItem> GetCartItems()
-        {
-            var sessionCart = HttpContext.Session.GetString("Cart");
-            if (sessionCart == null)
-            {
-                return new List<CartItem>();
-            }
-            return JsonSerializer.Deserialize<List<CartItem>>(sessionCart);
-        }
-
-        // 1. Xem giỏ hàng
         public IActionResult Index()
         {
-            var cart = GetCartItems();
+            var cart = HttpContext.Session.GetObjectFromJson<List<CartItem>>("Cart") ?? new List<CartItem>();
             return View(cart);
         }
 
-        // 2. Thêm vào giỏ
-        public async Task<IActionResult> AddToCart(int id, int quantity = 1)
+        public async Task<IActionResult> AddToCart(int id)
         {
             var product = await _productRepository.GetByIdAsync(id);
-            if (product == null) return NotFound();
 
-            var cart = GetCartItems();
-            var item = cart.FirstOrDefault(c => c.ProductId == id);
-
-            if (item != null)
+            if (product == null)
             {
-                item.Quantity += quantity; // Có rồi thì cộng dồn số lượng
+                return NotFound();
             }
-            else
+
+            var cart = HttpContext.Session.GetObjectFromJson<List<CartItem>>("Cart") ?? new List<CartItem>();
+
+            var cartItem = cart.FirstOrDefault(c => c.ProductId == id);
+
+            if (cartItem == null)
             {
                 cart.Add(new CartItem
                 {
                     ProductId = product.Id,
                     Name = product.Name,
                     Price = product.Price,
-                    Quantity = quantity,
+                    Quantity = 1,
                     ImageUrl = product.ImageUrl
                 });
             }
+            else
+            {
+                cartItem.Quantity++;
+            }
 
-            // Lưu lại vào Session
-            HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart));
-            return RedirectToAction(nameof(Index)); // Chuyển đến trang giỏ hàng
+            HttpContext.Session.SetObjectAsJson("Cart", cart);
+
+            return RedirectToAction("Index");
         }
 
-        // 3. Xóa khỏi giỏ
         public IActionResult RemoveFromCart(int id)
         {
-            var cart = GetCartItems();
-            var item = cart.FirstOrDefault(c => c.ProductId == id);
-            if (item != null)
+            var cart = HttpContext.Session.GetObjectFromJson<List<CartItem>>("Cart") ?? new List<CartItem>();
+
+            var cartItem = cart.FirstOrDefault(c => c.ProductId == id);
+
+            if (cartItem != null)
             {
-                cart.Remove(item);
-                HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart));
+                cart.Remove(cartItem);
             }
-            return RedirectToAction(nameof(Index));
+
+            HttpContext.Session.SetObjectAsJson("Cart", cart);
+
+            return RedirectToAction("Index");
         }
-        // 4. Hiển thị form thanh toán
+
         public IActionResult Checkout()
         {
-            var cart = GetCartItems();
-            if (cart.Count == 0) // Giỏ trống thì bắt quay về trang chủ
+            var cart = HttpContext.Session.GetObjectFromJson<List<CartItem>>("Cart") ?? new List<CartItem>();
+
+            if (!cart.Any())
             {
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index");
             }
-            return View(cart);
+
+            ViewBag.Total = cart.Sum(x => x.Price * x.Quantity);
+
+            return View();
         }
 
-        // 5. Xử lý đặt hàng (Khi khách bấm Xác nhận)
         [HttpPost]
-        public IActionResult Checkout(string customerName, string phoneNumber, string address)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Checkout(Order order)
         {
-            // Tương lai bạn sẽ viết code lưu dữ liệu vào Database bảng Order ở đây
+            var cart = HttpContext.Session.GetObjectFromJson<List<CartItem>>("Cart") ?? new List<CartItem>();
 
-            // Xóa rỗng giỏ hàng sau khi chốt đơn thành công
+            if (!cart.Any())
+            {
+                return RedirectToAction("Index");
+            }
+
+            var user = await _userManager.GetUserAsync(User);
+
+            order.UserId = user?.Id;
+            order.OrderDate = DateTime.Now;
+            order.Status = "Chờ xác nhận";
+            order.TotalAmount = cart.Sum(x => x.Price * x.Quantity);
+
+            foreach (var item in cart)
+            {
+                order.OrderDetails.Add(new OrderDetail
+                {
+                    ProductId = item.ProductId,
+                    ProductName = item.Name,
+                    ImageUrl = item.ImageUrl,
+                    Price = item.Price,
+                    Quantity = item.Quantity
+                });
+            }
+
+            _context.Orders.Add(order);
+            await _context.SaveChangesAsync();
+
             HttpContext.Session.Remove("Cart");
 
-            // Chuyển hướng sang trang báo thành công
-            return RedirectToAction(nameof(Success));
+            return RedirectToAction("Success");
         }
 
-        // 6. Giao diện Đặt hàng thành công
         public IActionResult Success()
         {
             return View();

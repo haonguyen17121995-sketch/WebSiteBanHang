@@ -1,0 +1,115 @@
+﻿@model WebSiteBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Cập nhật sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="admin-form-card">
+        <div class="admin-form-header bg-warning text-dark">
+            <h4><i class="fa-solid fa-pen-to-square me-2"></i>Cập nhật sản phẩm</h4>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Products"
+              asp-action="Edit"
+              method="post"
+              enctype="multipart/form-data"
+              class="p-4">
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ImageUrl" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-bold">Tên sản phẩm</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label fw-bold">Giá bán</label>
+                <input asp-for="Price" type="number" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label fw-bold">Danh mục</label>
+                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                    <option value="">-- Chọn danh mục --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Ảnh hiện tại</label>
+                    <div>
+                        <img src="@Model.ImageUrl"
+                             alt="@Model.Name"
+                             style="width: 160px; height: 120px; object-fit: cover; border-radius: 12px;" />
+                    </div>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Product Image</label>
+                <input type="file"
+                       name="mainImage"
+                       class="form-control"
+                       accept="image/*" />
+                <small class="text-muted">Chọn ảnh mới nếu muốn thay ảnh chính.</small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Additional Images</label>
+                <input type="file"
+                       name="additionalImages"
+                       class="form-control"
+                       accept="image/*"
+                       multiple />
+                <small class="text-muted">Có thể thêm nhiều ảnh phụ mới.</small>
+            </div>
+
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Ảnh phụ hiện tại</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var image in Model.Images)
+                        {
+                            <img src="@image.Url"
+                                 style="width: 100px; height: 80px; object-fit: cover; border-radius: 10px;" />
+                        }
+                    </div>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label fw-bold">Mô tả</label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-area="Admin"
+                   asp-controller="Products"
+                   asp-action="Index"
+                   class="btn btn-secondary rounded-pill px-4">
+                    Hủy
+                </a>
+
+                <button type="submit" class="btn btn-warning rounded-pill px-4 fw-bold">
+                    Cập nhật
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

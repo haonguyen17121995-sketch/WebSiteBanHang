@@ -1,0 +1,124 @@
+﻿@model IEnumerable<WebSiteBanHang.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <div>
+                <span>Admin</span>
+                <h3>Quản lý đơn hàng</h3>
+            </div>
+
+            <a href="/Admin/Products"
+               class="btn btn-light text-primary rounded-pill px-4 fw-bold">
+                <i class="fa-solid fa-box me-1"></i>Quản lý sản phẩm
+            </a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success m-3 rounded-3">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 admin-table">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>SĐT</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var order in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">#@order.Id</td>
+
+                                <td>
+                                    <strong>@order.CustomerName</strong>
+                                    <br />
+                                    <small class="text-muted">@order.Address</small>
+                                </td>
+
+                                <td>@order.PhoneNumber</td>
+
+                                <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+
+                                <td class="text-danger fw-bold">
+                                    @order.TotalAmount.ToString("#,##0") đ
+                                </td>
+
+                                <td>
+                                    @if (order.Status == "Chờ xác nhận")
+                                    {
+                                        <span class="badge bg-warning text-dark rounded-pill">Chờ xác nhận</span>
+                                    }
+                                    else if (order.Status == "Đã xác nhận")
+                                    {
+                                        <span class="badge bg-success rounded-pill">Đã xác nhận</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger rounded-pill">@order.Status</span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    <a href="/Admin/Orders/Details/@order.Id"
+                                       class="btn btn-info btn-sm rounded-pill px-3">
+                                        Chi tiết
+                                    </a>
+
+                                    @if (order.Status == "Chờ xác nhận")
+                                    {
+                                        <form action="/Admin/Orders/Confirm/@order.Id"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit"
+                                                    class="btn btn-success btn-sm rounded-pill px-3">
+                                                Xác nhận
+                                            </button>
+                                        </form>
+
+                                        <form action="/Admin/Orders/Cancel/@order.Id"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm rounded-pill px-3">
+                                                Hủy
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                Chưa có đơn hàng nào.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

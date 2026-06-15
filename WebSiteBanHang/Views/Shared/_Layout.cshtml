@@ -1,70 +1,162 @@
-﻿<!DOCTYPE html>
+﻿@using WebSiteBanHang.Models
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Ocean Luxury</title>
+
+    <title>@ViewData["Title"] - DAOHAISAN</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <style>
-        body {
-            background-color: #f8f9fa;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .navbar-brand {
-            font-weight: bold;
-            font-size: 1.5rem;
-            color: #0056b3 !important;
-            letter-spacing: 1px;
-        }
-
-        .footer {
-            background-color: #1a252f;
-            color: #ced4da;
-        }
-    </style>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3 py-3 shadow-sm">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <i class="fa-solid fa-anchor me-2"></i>OCEAN LUXURY
+    <header class="site-header">
+        <div class="main-header">
+            <div class="container d-flex align-items-center gap-3 gap-lg-4">
+                <a class="brand-logo" asp-area="" asp-controller="Home" asp-action="Index">
+                    DAOHAISAN
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+
+                <form class="search-box d-none d-md-flex"
+                      asp-area=""
+                      asp-controller="Home"
+                      asp-action="Index"
+                      method="get">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text"
+                           name="q"
+                           value="@ViewBag.Keyword"
+                           placeholder="Tìm kiếm tôm hùm, cá hồi, cua..." />
+                    <button type="submit">Tìm</button>
+                </form>
+
+                <div class="hotline d-none d-lg-block">
+                    <strong>1900 0098</strong>
+                    <small>8h-21h từ T2-CN</small>
+                </div>
+
+                <div class="ms-auto d-flex align-items-center gap-2">
+                    <partial name="_LoginPartial" />
+
+                    <a class="cart-button" asp-area="" asp-controller="Cart" asp-action="Index" title="Giỏ hàng">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="container mt-3 d-md-none">
+                <form class="search-box mobile-search"
+                      asp-area=""
+                      asp-controller="Home"
+                      asp-action="Index"
+                      method="get">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text"
+                           name="q"
+                           value="@ViewBag.Keyword"
+                           placeholder="Tìm kiếm hải sản..." />
+                    <button type="submit">Tìm</button>
+                </form>
+            </div>
+        </div>
+
+        <nav class="category-nav navbar navbar-expand-lg">
+            <div class="container">
+                <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark font-weight-medium" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <ul class="navbar-nav w-100 justify-content-between align-items-lg-center">
+                        <li class="nav-item menu-title">
+                            <i class="fa-solid fa-bars me-2"></i>Danh mục
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Product" asp-action="Index">Quản trị viên</a>
+                            <a class="nav-link" href="/#products">
+                              <i class="fa-solid fa-fish me-2"></i>Sản phẩm mới
+                            </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#offers">
+    <i class="fa-solid fa-percent me-2"></i>Khuyến mãi
+</a>
+                        </li>
+
+                        <li class="nav-item">
+                           <a class="nav-link" asp-area="" asp-controller="Stores" asp-action="Index">
+    <i class="fa-solid fa-store me-2"></i>Hệ thống cửa hàng
+</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#delivery">
+    <i class="fa-solid fa-truck-fast me-2"></i>Giao hàng 2H
+</a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole(SD.Role_Admin))
+{
+    <li class="nav-item">
+        <a class="nav-link" href="/Admin/Products">
+            <i class="fa-solid fa-user-gear me-2"></i>Quản trị
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="/Admin/Orders">
+            <i class="fa-solid fa-receipt me-2"></i>Đơn hàng
+        </a>
+    </li>
+}
                     </ul>
-                    <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
     </header>
 
-    <div class="container">
-        <main role="main" class="pb-5">
-            @RenderBody()
-        </main>
-    </div>
+    <main role="main">
+        @RenderBody()
+    </main>
 
-    <footer class="footer border-top py-4 mt-auto">
-        <div class="container text-center">
-            <p class="mb-1">&copy; 2026 - Ocean Luxury - Tinh Hoa Hải Sản Cao Cấp</p>
-            <small class="text-muted">Phát triển trên nền tảng ASP.NET Core MVC</small>
+    <footer class="footer-section mt-5">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h4 class="footer-logo">DAOHAISAN</h4>
+                    <p>Hải sản tươi sống, nhập khẩu và chế biến sẵn. Giao nhanh trong ngày.</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h6>Dịch vụ</h6>
+                    <p class="mb-1">Giao hàng 2H</p>
+                    <p class="mb-1">Đổi trả nếu không đạt chất lượng</p>
+                    <p class="mb-0">Tư vấn món ăn miễn phí</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h6>Liên hệ</h6>
+                    <p class="mb-1"><i class="fa-solid fa-phone me-2"></i>1900 0098</p>
+                    <p class="mb-0"><i class="fa-solid fa-location-dot me-2"></i>TP. Hồ Chí Minh</p>
+                </div>
+            </div>
         </div>
     </footer>
 
+    <div class="floating-buttons">
+        <a href="#" title="Zalo">Zalo</a>
+        <a href="#" title="Chat"><i class="fa-brands fa-facebook-messenger"></i></a>
+    </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

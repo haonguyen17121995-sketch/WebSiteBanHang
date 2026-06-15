@@ -1,0 +1,92 @@
+﻿@model List<WebSiteBanHang.Controllers.StoreViewModel>
+
+@{
+    ViewData["Title"] = "Hệ thống cửa hàng";
+    var firstStore = Model.FirstOrDefault();
+}
+
+<section class="store-page">
+    <div class="store-breadcrumb">
+        <div class="container">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <strong>Hệ thống cửa hàng DAOHAISAN</strong>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <h1 class="store-title">Cửa hàng / Siêu thị</h1>
+
+        <div class="store-layout">
+            <div class="store-list">
+                @foreach (var store in Model)
+                {
+                    <button type="button"
+                            class="store-item"
+                            data-map="@store.MapUrl">
+                        <div class="store-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="store-content">
+                            <h5>@store.Name <span>(@store.Time)</span></h5>
+                            <p>@store.Address</p>
+
+                            <div class="store-phone">
+                                <i class="fa-solid fa-phone"></i>
+                                Hotline @store.Hotline
+                            </div>
+                        </div>
+                    </button>
+                }
+            </div>
+
+            <div class="store-map">
+                <iframe id="storeMap"
+                        src="@(firstStore?.MapUrl ?? "https://www.google.com/maps?q=TPHCM&output=embed")"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <section class="partners-section">
+            <h3>Đối tác của DAOHAISAN</h3>
+
+            <div class="partner-grid">
+                <div>GrabMart</div>
+                <div>ShopeeFood</div>
+                <div>Be</div>
+                <div>KingFood</div>
+                <div>LotteMart</div>
+            </div>
+        </section>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.store-item').forEach(function (item) {
+            item.addEventListener('click', function () {
+                const mapUrl = this.getAttribute('data-map');
+                const map = document.getElementById('storeMap');
+
+                if (mapUrl && map) {
+                    map.src = mapUrl;
+                }
+
+                document.querySelectorAll('.store-item').forEach(function (el) {
+                    el.classList.remove('active');
+                });
+
+                this.classList.add('active');
+            });
+        });
+
+        const firstItem = document.querySelector('.store-item');
+        if (firstItem) {
+            firstItem.classList.add('active');
+        }
+    </script>
+}

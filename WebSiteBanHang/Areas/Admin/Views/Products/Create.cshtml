@@ -1,0 +1,95 @@
+﻿@model WebSiteBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="admin-form-card">
+        <div class="admin-form-header bg-success">
+            <h4><i class="fa-solid fa-circle-plus me-2"></i>Thêm sản phẩm mới</h4>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Products"
+              asp-action="Create"
+              method="post"
+              enctype="multipart/form-data"
+              class="p-4">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-bold">Tên sản phẩm</label>
+                <input asp-for="Name" class="form-control" placeholder="Nhập tên sản phẩm" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label fw-bold">Giá bán</label>
+                <input asp-for="Price" type="number" class="form-control" placeholder="Ví dụ: 250000" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label fw-bold">Danh mục</label>
+                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                    <option value="">-- Chọn danh mục --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Product Image</label>
+                <input type="file"
+                       name="mainImage"
+                       class="form-control"
+                       accept="image/*" />
+                <small class="text-muted">Chọn ảnh chính của sản phẩm.</small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Additional Images</label>
+                <input type="file"
+                       name="additionalImages"
+                       class="form-control"
+                       accept="image/*"
+                       multiple />
+                <small class="text-muted">Có thể chọn nhiều ảnh phụ.</small>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ImageUrl" class="form-label fw-bold">Hoặc nhập đường dẫn ảnh</label>
+                <input asp-for="ImageUrl" class="form-control" placeholder="/images/ten-anh.jpg" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                <small class="text-muted">
+                    Nếu bạn chọn file ở trên thì hệ thống sẽ tự tạo đường dẫn ảnh.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label fw-bold">Mô tả</label>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Nhập mô tả sản phẩm"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-area="Admin"
+                   asp-controller="Products"
+                   asp-action="Index"
+                   class="btn btn-secondary rounded-pill px-4">
+                    Quay lại
+                </a>
+
+                <button type="submit" class="btn btn-success rounded-pill px-4">
+                    Thêm sản phẩm
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

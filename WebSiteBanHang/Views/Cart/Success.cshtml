@@ -1,19 +1,25 @@
 ﻿@{
-    ViewData["Title"] = "Đặt Hàng Thành Công";
+    ViewData["Title"] = "Đặt hàng thành công";
 }
 
-<div class="container text-center py-5 my-5" style="min-height: 50vh;">
-    <div class="d-flex justify-content-center mb-4">
-        <i class="bi bi-check-circle-fill" style="font-size: 6rem; color: #C9A84C;"></i>
+<div class="success-page">
+    <div class="container py-5 text-center">
+        <div class="success-box">
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h1>Đơn hàng của bạn đã được gửi!</h1>
+
+            <p>
+                Cảm ơn bạn đã tin tưởng <strong>DAOHAISAN</strong>.<br />
+                Đơn hàng đang ở trạng thái <strong>Chờ xác nhận</strong>.<br />
+                Admin sẽ kiểm tra và xác nhận đơn hàng trong thời gian sớm nhất.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-primary rounded-pill px-5 py-3 fw-bold">
+                Trở về trang chủ
+            </a>
+        </div>
     </div>
-
-    <h1 class="display-font fw-bold mb-3" style="color: #0A2540;">Đơn Hàng Của Bạn Đã Được Xác Nhận!</h1>
-    <p class="fs-5 text-muted mb-5">
-        Cảm ơn bạn đã tin tưởng <strong>TINH HOA HẢI SẢN</strong>. <br />
-        Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất để giao hàng.
-    </p>
-
-    <a asp-controller="Home" asp-action="Index" class="btn px-5 py-3 fw-bold text-uppercase shadow-sm" style="background-color: #0A2540; color: #C9A84C; letter-spacing: 2px;">
-        Trở Về Trang Chủ
-    </a>
 </div>
